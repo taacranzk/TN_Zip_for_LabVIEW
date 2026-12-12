@@ -19,3 +19,17 @@
 - Create ZIP File with Password.vi :   パスワードつきzipの作成。
 - Extract ZIP File with Password.vi :  パスワードつきzipの解凍。
 
+## トラブルシューティング
+
+### Error 1172
+
+Githubからdllをダウンロードした場合、Windowsの機能でファイルをブロックすることがあります。
+
+ブロックの解除
+1. LabVIEWを閉じる
+2. dllで右クリック
+3. プロパティを選ぶ
+4. 全般タブの下のほうでロックされている旨のメッセージがある場合は解除する。
+5. OKを押す
+
+これをすべてのdllで行い、LabVIEWを再度開きます。
