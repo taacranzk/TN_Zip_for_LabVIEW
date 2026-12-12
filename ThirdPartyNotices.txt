@@ -1,0 +1,13 @@
+This project uses third-party software.
+
+----------------------------------------------------------------
+SharpZipLib
+----------------------------------------------------------------
+
+Repository:
+https://github.com/icsharpcode/SharpZipLib
+
+License:
+MIT License
+
+Copyright (c) SharpZipLib Contributors
