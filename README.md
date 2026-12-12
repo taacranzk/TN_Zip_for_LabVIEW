@@ -16,8 +16,6 @@
 
 ## LabVIEWサブVI
 
-- Create ZIP File with Password.vi
-  パスワードつきzipの作成。
-- Extract ZIP File with Password.vi
-  パスワードつきzipの作成。
+- Create ZIP File with Password.vi :   パスワードつきzipの作成。
+- Extract ZIP File with Password.vi :  パスワードつきzipの解凍。
 
