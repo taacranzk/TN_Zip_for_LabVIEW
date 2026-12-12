@@ -1,0 +1,35 @@
+﻿using System;
+using System.IO;
+using ICSharpCode.SharpZipLib.Zip;
+
+namespace TNZipforLabVIEW
+{
+    public class TNZipforLabVIEW
+    {
+        public static string Version()
+        {
+            return "0.1.0";
+        }
+
+        public static void CreateZip(string sourceFolder, string targetZipPath)
+        {
+            if (string.IsNullOrWhiteSpace(sourceFolder))
+            {
+                throw new ArgumentException("Source folder must be specified.", nameof(sourceFolder));
+            }
+
+            if (string.IsNullOrWhiteSpace(targetZipPath))
+            {
+                throw new ArgumentException("Target ZIP path must be specified.", nameof(targetZipPath));
+            }
+
+            if (!Directory.Exists(sourceFolder))
+            {
+                throw new DirectoryNotFoundException("Source folder does not exist: " + sourceFolder);
+            }
+
+            var fastZip = new FastZip();
+            fastZip.CreateZip(targetZipPath, sourceFolder, true, null);
+        }
+    }
+}

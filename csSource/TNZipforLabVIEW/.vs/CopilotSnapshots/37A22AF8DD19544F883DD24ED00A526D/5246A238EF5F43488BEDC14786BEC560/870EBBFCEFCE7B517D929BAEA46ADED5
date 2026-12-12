@@ -1,0 +1,118 @@
+﻿using System;
+using System.IO;
+using ICSharpCode.SharpZipLib.Zip;
+
+namespace TNZipforLabVIEW
+{
+    public class ZipwithPasswordforLabVIEW
+    {
+        public static string Version()
+        {
+            return "0.1.0";
+        }
+
+        public static void CreateZipwithPassword(string sourceFolder, string targetZipPath, string password)
+        {
+            if (string.IsNullOrWhiteSpace(sourceFolder))
+            {
+                throw new ArgumentException("Source folder must be specified.", nameof(sourceFolder));
+            }
+
+            if (string.IsNullOrWhiteSpace(targetZipPath))
+            {
+                throw new ArgumentException("Target ZIP path must be specified.", nameof(targetZipPath));
+            }
+
+            if (string.IsNullOrEmpty(password))
+            {
+                throw new ArgumentException("Password must be specified.", nameof(password));
+            }
+
+            if (!Directory.Exists(sourceFolder))
+            {
+                throw new DirectoryNotFoundException("Source folder does not exist: " + sourceFolder);
+            }
+
+            var fastZip = new FastZip
+            {
+                Password = password
+            };
+            fastZip.CreateZip(targetZipPath, sourceFolder, true, null);
+        }
+        public static int ExtractZipwithPassword(string ZipPath, string targetFolder, string password)
+        {
+            string temporaryFolder = null;
+            var result = -1;
+
+            try
+            {
+                if (string.IsNullOrWhiteSpace(ZipPath) ||
+                    string.IsNullOrWhiteSpace(targetFolder) ||
+                    string.IsNullOrEmpty(password) ||
+                    !File.Exists(ZipPath))
+                {
+                    return -1;
+                }
+
+                var fullTargetFolder = Path.GetFullPath(targetFolder);
+                if (Directory.Exists(fullTargetFolder) || File.Exists(fullTargetFolder))
+                {
+                    return -1;
+                }
+
+                var parentFolder = Path.GetDirectoryName(fullTargetFolder);
+                if (string.IsNullOrEmpty(parentFolder))
+                {
+                    return -1;
+                }
+
+                Directory.CreateDirectory(parentFolder);
+                temporaryFolder = Path.Combine(
+                    parentFolder,
+                    "." + Path.GetFileName(fullTargetFolder) + "." + Guid.NewGuid().ToString("N") + ".extracting");
+                Directory.CreateDirectory(temporaryFolder);
+
+                var fastZip = new FastZip
+                {
+                    Password = password
+                };
+                fastZip.ExtractZip(
+                    ZipPath,
+                    temporaryFolder,
+                    FastZip.Overwrite.Always,
+                    null,
+                    null,
+                    null,
+                    false,
+                    false);
+
+                Directory.Move(temporaryFolder, fullTargetFolder);
+                temporaryFolder = null;
+                result = 0;
+            }
+            catch (ZipException ex)
+            {
+                result = ex.Message.IndexOf("password", StringComparison.OrdinalIgnoreCase) >= 0 ? 1 : -1;
+            }
+            catch
+            {
+                result = -1;
+            }
+
+            if (temporaryFolder != null && Directory.Exists(temporaryFolder))
+            {
+                try
+                {
+                    Directory.Delete(temporaryFolder, true);
+                }
+                catch
+                {
+                    return -1;
+                }
+            }
+
+            return result;
+        }
+
+    }
+}
