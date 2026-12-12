@@ -14,6 +14,10 @@
 - .NET Framework 4.8
 - LabVIEW 2020以降
 
+## LabVIEWで使う場合
+
+LabVIEWディレクトリの中にあるファイルを使います。システムの一部として使う場合はLabVIEWディレクトリごとコピーして、lvlibを使いたいLabVIEWプロジェクトに入れます。LabVIEWディレクトリの名前は変えても問題ありません。
+
 ## LabVIEWサブVI
 
 - Create ZIP File with Password.vi :   パスワードつきzipの作成。
