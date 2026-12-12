@@ -2,12 +2,6 @@
 *.lvlibp
 *.llb
 
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
-
 # Executables
 *.exe
 
@@ -17,3 +11,14 @@
 *.lvprojstate
 .cache/
 *.UserState
+
+# User-specific files
+*.user
+*.suo
+
+# NuGet
+packages/
+
+# OS
+Thumbs.db
+.DS_Store
